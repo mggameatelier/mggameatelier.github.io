@@ -30,3 +30,4 @@ a { color: var(--accent); }
 footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 .policy h2 { margin-top: 32px; font-size: 1.2rem; }
 .policy hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
+.games li.soon h2::after { content: "SOON"; margin-left: 8px; padding: 1px 6px; border-radius: 6px; font-size: .7rem; vertical-align: middle; background: var(--accent); color: var(--bg); }
