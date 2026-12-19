@@ -24,10 +24,15 @@ a { color: var(--accent); }
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 16px 20px;
+  display: flex; gap: 16px; align-items: flex-start;
 }
-.games h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.games img { width: 64px; height: 64px; border-radius: 14px; flex: none; }
+.games .btn { display: inline-block; margin-top: 10px; padding: 6px 14px; border-radius: 8px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; font-size: .9rem; }
+.games .eta { margin-top: 6px; color: var(--accent); font-size: .85rem; }
+.section { margin: 36px 0 0; font-size: 1.3rem; }
+.games h3 { margin: 0 0 4px; font-size: 1.15rem; }
 .games p { margin: 0; color: var(--muted); font-size: .95rem; }
 footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 .policy h2 { margin-top: 32px; font-size: 1.2rem; }
 .policy hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
-.games li.soon h2::after { content: "SOON"; margin-left: 8px; padding: 1px 6px; border-radius: 6px; font-size: .7rem; vertical-align: middle; background: var(--accent); color: var(--bg); }
+.games li.soon h3::after { content: "SOON"; margin-left: 8px; padding: 1px 6px; border-radius: 6px; font-size: .7rem; vertical-align: middle; background: var(--accent); color: var(--bg); }
