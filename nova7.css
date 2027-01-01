@@ -1,0 +1,47 @@
+/* Nova-7: the way home. Loaded after home.css and game.css. Every sector hands its colour over to the next one. */
+html { background: #0b0726; }
+body.nova { background: #0b0726; color: #fff; --b: #35dcf5; --bt: #0d0730; --bs: #1687a0; --map: 64px; padding-bottom: var(--map); } .nova .top { color: #fff; }
+.nova main { background: url(img/nova/stars.webp) 0 0 / 700px; }
+.nova a:focus-visible, .nova button:focus-visible, .nova canvas:focus-visible { outline: 4px solid #ffd84a; outline-offset: 3px; }
+
+.start { position: relative; min-height: calc(100svh - var(--map)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; overflow: hidden; background: linear-gradient(transparent 60%, #2c1d14); }
+.start .lead { display: block; min-height: 0; padding: 100px 0 80px clamp(16px, 4vw, 56px); } .start h1 { margin: 0 0 30px; } .start h1 img { width: min(100%, 560px); } .start .lead p { margin-bottom: 32px; }
+.watcher { justify-self: center; width: min(46vw, 74svh); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; filter: drop-shadow(0 0 90px rgba(150, 90, 255, .45)); -webkit-tap-highlight-color: transparent; }
+.watcher span { position: relative; display: block; } .watcher img { width: 100%; } .watcher b { position: absolute; inset: 13%; border-radius: 50%; overflow: hidden; }
+.watcher u { position: absolute; z-index: 2; left: -10%; width: 120%; height: 112%; top: -114%; background: linear-gradient(#453a52, #85748f 88%, #2a2036 94%); border-radius: 0 0 50% 50% / 0 0 24% 24%; } .watcher u + u { z-index: 1; top: auto; bottom: -62%; height: 60%; background: linear-gradient(#2a2036 6%, #85748f 14%, #453a52); border-radius: 50% 50% 0 0 / 40% 40% 0 0; }
+.watcher i { position: absolute; left: 16%; top: 16%; width: 68%; height: 68%; background: url(img/nova/pupils.webp) 62.5% 0 / 900% 100%; }
+
+/* ---------- a sector: the place, the giant in front of it, the small creatures below */
+.sector { --c: #2c1d14; --n: #541c08; position: relative; padding: clamp(50px, 8svh, 90px) 0 clamp(80px, 12svh, 130px); background: linear-gradient(var(--c) 55%, var(--n)); background: linear-gradient(color-mix(in srgb, var(--c) 86%, transparent) 55%, color-mix(in srgb, var(--n) 86%, transparent)); }
+.s-sun { --c: #541c08; --n: #0a3157; } .s-comet { --c: #0a3157; --n: #262c42; } .s-moon { --c: #262c42; --n: #47125e; } .s-nebula { --c: #47125e; --n: #0b0726; }
+.s-hole { --c: #3a0e0c; --n: #40300f; } .s-rings { --c: #40300f; --n: #172068; } .s-gate { --c: #172068; --n: #06423f; } .s-home { --c: #06423f; --n: #0b0726; }
+.jump { background: linear-gradient(#0b0726 60%, #3a0e0c); padding: clamp(60px, 9vw, 120px) 0; }
+.space { position: absolute; inset: 0; overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(#000 44%, rgba(0, 0, 0, .22) 64%); mask-image: linear-gradient(#000 44%, rgba(0, 0, 0, .22) 64%); } .space img { position: absolute; left: 50%; top: clamp(40px, 14svh, 150px); width: min(820px, 150vw); max-width: none; height: auto; translate: -50% 0; opacity: .8; }
+.s-belt .space img { width: min(1300px, 210vw); } .s-hole .space img { width: min(1500px, 260vw); top: -20%; } .s-comet .space img { width: min(1400px, 230vw); top: -24%; } .s-nebula .space img { width: min(1300px, 200vw); top: -16%; }
+.giant { position: relative; z-index: 2; width: min(1040px, 100%); margin: auto; } .giant canvas { display: block; width: 100%; height: auto; aspect-ratio: 15 / 6.5; cursor: crosshair; touch-action: manipulation; -webkit-tap-highlight-color: transparent; border-radius: 20px; }
+.giant .ball { position: absolute; z-index: 4; left: 0; top: 0; width: 26px; height: 26px; margin: -13px 0 0 -13px; background: url(img/nova/ball.webp) 0 0 / 100%; pointer-events: none; will-change: transform; }
+.giant .super { width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: radial-gradient(#fff 22%, #ffd84a 42%, rgba(255, 120, 30, .55) 62%, transparent 72%); }
+.won { position: absolute; inset: 0; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font-weight: 900; font-size: clamp(1.6rem, 4.4vw, 3.4rem); line-height: 1.05; text-align: center; pointer-events: none; text-shadow: 0 2px 18px rgba(0, 0, 0, .7); } .won button { pointer-events: auto; min-height: 44px; padding: 0 20px; border: 2px solid #fff; border-radius: 12px; background: rgba(8, 8, 30, .6); color: #fff; font: 700 1rem Lato, system-ui, sans-serif; cursor: pointer; }
+.about { position: relative; z-index: 2; max-width: 1180px; margin: clamp(10px, 3svh, 36px) auto 0; padding: 0 clamp(16px, 4vw, 48px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px clamp(32px, 6vw, 90px); align-items: start; }
+.about h2, .jump h2 { margin: 0 0 14px; font-weight: 900; font-size: clamp(2.3rem, 4.8vw, 4rem); line-height: 1; letter-spacing: -.02em; text-wrap: balance; } .about p { margin: 0; font-size: clamp(1.12rem, 1.5vw, 1.25rem); max-width: 27em; text-wrap: pretty; }
+.small { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 14px; font-weight: 700; font-size: 1rem; line-height: 1.2; text-align: center; } .small img { display: block; width: 100%; max-width: 150px; height: auto; aspect-ratio: 270 / 81; object-fit: cover; margin: 0 auto 4px; }
+.jump .in { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 26px); } .two .play:last-child { translate: 0 34px; }
+.nova .last { padding-top: 70px; } .nova .last .fine { font-size: 1.2rem; font-weight: 400; } .nova footer { background: #06041a; }
+
+/* ---------- the ship and the map */
+#ufo { position: fixed; z-index: 14; left: 0; bottom: calc(var(--map) + 4px); width: 96px; height: auto; margin-left: -48px; pointer-events: none; will-change: transform; transform: translateX(50vw); filter: drop-shadow(0 4px calc(8px + var(--glow, 0) * 10px) rgba(60, 220, 255, .6)); } #ufo.full { filter: drop-shadow(0 0 8px #fff3b0) drop-shadow(0 0 20px #ffb52e); }
+#map { position: fixed; z-index: 15; inset: auto 0 0; height: var(--map); display: flex; align-items: center; gap: 12px; padding: 0 12px; background: #06121f; border-top: 2px solid #1f6f80; }
+#map nav { position: relative; flex: 1; height: 60px; max-width: 900px; margin: auto; } #map svg { position: absolute; inset: 0; width: 100%; height: 60px; fill: none; stroke: #2a5563; stroke-width: 3; } #map polyline { vector-effect: non-scaling-stroke; } #way { stroke: #35dcf5; stroke-dasharray: 0 200; }
+#map a { position: absolute; width: 32px; height: 44px; margin: -22px 0 0 -16px; } #map a::before { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -8px; border: 2px solid #7fc6d4; border-radius: 50%; background: #06121f; transition: scale .2s, background-color .2s; }
+#map a:hover::before, #map a[aria-current]::before { scale: 1.5; } #map a[aria-current]::before { border-color: #fff; } #map a.clear::before { background: #ffd84a; border-color: #ffd84a; }
+#map #still { position: static; flex: none; background: #173a4b; min-height: 40px; }
+
+@media (max-width: 820px) {
+  .start { grid-template-columns: minmax(0, 1fr); align-content: start; } .start .lead { padding: 92px 16px 0; } .watcher { width: min(74vw, 40svh); margin: 26px 0 70px; }
+  .about { grid-template-columns: minmax(0, 1fr); } .giant canvas { border-radius: 0; } .sector { padding-bottom: 120px; } .space img { top: 20px; }
+  .space { -webkit-mask-image: linear-gradient(#000 26%, rgba(0, 0, 0, .22) 42%); mask-image: linear-gradient(#000 26%, rgba(0, 0, 0, .22) 42%); }
+  .jump .in { grid-template-columns: minmax(0, 1fr); gap: 20px; } .two .play { max-width: none; } .small { font-size: .95rem; }
+  #ufo { width: 72px; margin-left: -36px; }
+  #map #still { width: 44px; padding: 0; font-size: 0; } #map #still::before { content: ""; display: block; width: 14px; height: 16px; margin: auto; background: linear-gradient(90deg, #fff 34%, transparent 0 66%, #fff 0); } .still #map #still::before { background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+}
+.nojs #ufo, .nojs .giant { display: none; }
