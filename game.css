@@ -1,0 +1,61 @@
+/* Pages of the single games. home.css comes first: fonts, header, footer, buttons and the video frame live there. */
+html { scroll-padding-top: 20px; }
+body.retro { background: #ffc46b; color: #47130a; --b: #b91414; --bs: #6e0a0a; --road: 62px; padding-bottom: var(--road); }
+.retro .top { color: #47130a; }
+
+/* ---------- opening: the sign above, the four worlds below */
+.open { --strip: clamp(300px, 47svh, 500px); --lift: 88px; }
+.lead { padding: clamp(88px, 12svh, 140px) clamp(16px, 4vw, 56px) 0; display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: 20px clamp(32px, 5vw, 80px); align-items: center; min-height: calc(100svh - var(--strip) - var(--road)); padding-bottom: clamp(60px, 10svh, 120px); }
+h1 img { width: 100%; } .lead p { margin: 0; font-weight: 900; font-size: clamp(1.4rem, 2.4vw, 2.1rem); line-height: 1.2; max-width: 17em; text-wrap: balance; } .lead .get { justify-self: start; } .lead h1 { grid-row: span 2; text-shadow: none; }
+.four { display: grid; grid-template-columns: repeat(4, 1fr); height: var(--strip); }
+.four a { position: relative; display: flex; align-items: flex-end; justify-content: center; text-decoration: none; color: #fff; }
+.four img { position: absolute; left: 50%; bottom: var(--lift, 54px); width: auto; height: auto; max-width: none; width: var(--bw, 84%); translate: -50% 0; transform-origin: 50% 100%; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+.four a:hover img, .four a:focus-visible img { transform: scale(1.06, .97) rotate(-2deg); }
+.four span { position: relative; padding: 0 8px 46px; font-weight: 900; font-size: clamp(1.05rem, 1.9vw, 1.6rem); text-align: center; line-height: 1.1; }
+.autumn { background: linear-gradient(#7d1f6b, #c4402f 62%, #8d4a12 62%); } .winter { background: linear-gradient(#2b4a8f, #7f8fce 62%, #43609c 62%); } .spring { background: linear-gradient(#2c76c4, #8fd0e6 62%, #2c7a24 62%); } .summer { background: linear-gradient(#1590b4, #8fdbe0 62%, #a8620f 62%); }
+
+/* ---------- the four worlds */
+.season { position: relative; overflow: hidden; color: #fff; padding: clamp(80px, 11vw, 150px) 0 clamp(90px, 12vw, 170px); }
+.season.autumn { background: linear-gradient(#4b1454, #8e2050 48%, #a5391f 82%, #5d2c12 82%); } .season.winter { background: linear-gradient(#14295c, #3a5597 60%, #50639f 82%, #2d4377 82%); }
+.season.spring { background: linear-gradient(#14508f, #1f6ba3 55%, #256f5c 82%, #1c5a1a 82%); } .season.summer { background: linear-gradient(#0b5f7c, #12788f 60%, #17808c 82%, #8a4f0c 82%); }
+.season .in { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); align-items: start; } .season:nth-of-type(odd) .in { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); } .season:nth-of-type(odd) .play { order: 2; }
+.season h2, .try h2 { margin: 0 0 18px; font-weight: 900; font-size: clamp(2.5rem, 6vw, 5rem); line-height: .98; letter-spacing: -.025em; text-wrap: balance; }
+.season .txt p { margin-bottom: 26px; max-width: 27em; }
+.levels { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 32px; max-width: 480px; font-weight: 700; } .levels li { display: flex; padding: 3px 0; break-inside: avoid; } .levels span { flex: none; width: 2.3em; color: #fff3c4; font-variant-numeric: tabular-nums; }
+.boss { position: absolute; z-index: 3; bottom: clamp(-120px, -8vw, -70px); width: var(--w, 430px); padding: 0; border: 0; background: none; cursor: pointer; filter: drop-shadow(0 14px 10px rgba(0, 0, 0, .3)); -webkit-tap-highlight-color: transparent; }
+.boss img { width: 100%; transform-origin: 50% 100%; } .boss .f2 { position: absolute; inset: 0; opacity: 0; } .boss.dizzy .f0 { opacity: 0; } .boss.dizzy .f2 { opacity: 1; }
+.boss img { animation: breathe 2.8s ease-in-out infinite alternate; }
+.season .b0 { --w: 225px; right: 1%; } .season .b1 { --w: 330px; right: 31%; } .season .b2 { left: 31%; } .season .b3 { right: 31%; }
+
+/* ---------- three buttons */
+.try { background: #ffc46b; padding: clamp(80px, 10vw, 140px) 0 60px; } .try .in { display: block; max-width: 1060px; } .try h2 { font-size: clamp(2.2rem, 4.8vw, 4rem); } .try .txt p { max-width: 34em; margin-bottom: 30px; }
+#field { display: block; width: 100%; height: clamp(250px, 32vw, 340px); border-radius: 24px; background: #8fdbe0; touch-action: manipulation; }
+#say { margin: 16px 0; font-weight: 900; font-size: 1.25rem; min-height: 1.6em; }
+.keys { display: flex; gap: 14px; } .keys button { position: relative; width: 84px; height: 76px; border: 0; border-radius: 20px; background: #b91414; box-shadow: 0 7px 0 #6e0a0a; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.keys button::before { content: ""; position: absolute; inset: 22px 26px; background: #fff; clip-path: polygon(100% 0, 100% 100%, 0 50%); } .keys [data-k=r]::before { clip-path: polygon(0 0, 100% 50%, 0 100%); } .keys [data-k=j]::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); } .keys [data-k=j] { margin-left: auto; width: 120px; } .keys [data-k=j]::before { inset: 22px 42px; }
+.keys button.on, .keys button:active { transform: translateY(6px); box-shadow: 0 1px 0 #6e0a0a; }
+.last { padding: 30px 16px clamp(90px, 10vw, 140px); text-align: center; } .last p { margin: 0 0 24px; font-weight: 900; font-size: clamp(1.5rem, 3.4vw, 2.6rem); line-height: 1.1; text-wrap: balance; }
+
+/* ---------- the road: scrolling rolls the ball */
+.road { --top: #f7d58a; --brick: #c98d3a; --line: #8d5a1c; position: fixed; z-index: 15; inset: auto 0 0; height: var(--road); pointer-events: none; background-color: var(--brick); background-image: linear-gradient(var(--top) 0 11px, transparent 11px), linear-gradient(90deg, transparent calc(100% - 4px), var(--line) 0), linear-gradient(transparent calc(100% - 4px), var(--line) 0); background-size: 100% 100%, 84px 100%, 100% 36px; background-position: 0 0, 0 0, 0 11px; transition: background-color .4s; }
+.road.autumn { --top: #e2921b; --brick: #7b3a45; --line: #4d1f2c; } .road.winter { --top: #fff; --brick: #4a6cab; --line: #2b4578; } .road.spring { --top: #57b72c; --brick: #8a5a33; --line: #56341a; } .road.summer { --top: #ffe2a0; --brick: #d99b3b; --line: #9a6319; } .road.autumn, .road.winter, .road.spring, .road.summer { background-image: linear-gradient(var(--top) 0 11px, transparent 11px), linear-gradient(90deg, transparent calc(100% - 4px), var(--line) 0), linear-gradient(transparent calc(100% - 4px), var(--line) 0); }
+.loot { position: absolute; left: 0; bottom: calc(var(--road) - 2px); width: 40px; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .35)); transition: scale .25s, opacity .25s, translate .25s; } .loot.got { scale: 1.7; opacity: 0; translate: 0 -46px; }
+.ride { transition: opacity .2s; position: absolute; left: 0; bottom: calc(var(--road) - 5px); width: 64px; height: 64px; will-change: transform; }
+#roller { position: absolute; inset: 0; padding: 0; border: 0; border-radius: 50%; background: url(img/cast/ball.webp) 0 0 / 2400% 100%; cursor: pointer; pointer-events: auto; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .35)); }
+.road.autumn #roller { background-image: url(img/retro/pumpkin.webp); scale: 1.28; transform-origin: 50% 100%; }
+.sled, .board { position: absolute; opacity: 0; } .sled { width: 118px; max-width: none; left: -27px; bottom: -3px; } .road.winter .sled { opacity: 1; } .road.winter #roller { bottom: 17px; top: -17px; }
+.board { left: -28px; bottom: 0; width: 120px; height: 15px; border-radius: 50%; background: linear-gradient(#ff8a6c 0 28%, #fff 28% 46%, #ff6b4a 46%); } .road.summer .board { opacity: 1; } .road.summer #roller { bottom: 11px; top: -11px; }
+.road.away .ride { opacity: 0; visibility: hidden; }
+.road #still { pointer-events: auto; bottom: 9px; right: 12px; min-height: 40px; }
+
+@media (max-width: 820px) {
+  .lead { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 92px; padding-bottom: 76px; gap: 18px; } .lead h1 { grid-row: auto; }
+  .open { --strip: 560px; --lift: 46px; } .four { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; } .four a { min-width: 0; } .four img { --bw: 88%; } .four span { padding-bottom: 12px; }
+  .season .in, .season:nth-of-type(odd) .in { grid-template-columns: minmax(0, 1fr); gap: 34px; } .season .play { max-width: none; width: 78%; } .season:nth-of-type(odd) .play { margin: 0 0 0 auto; } .season { padding-bottom: 130px; }
+  .season .boss { --w: min(44vw, 210px); bottom: -84px; left: auto; right: 1%; } .season .b1 { right: auto; left: -2%; } .season .b2 { --w: min(66vw, 320px); right: -3%; } .season .b3 { --w: min(66vw, 320px); right: auto; left: -4%; }
+  .loot { width: 34px; } .road #still { width: 44px; padding: 0; font-size: 0; } .road #still::before { content: ""; display: block; width: 14px; height: 16px; margin: auto; background: linear-gradient(90deg, #fff 34%, transparent 0 66%, #fff 0); } .still .road #still::before { background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .levels { column-gap: 18px; font-size: 1.02rem; } .levels span { width: 2.1em; }
+  .ride { scale: .86; transform-origin: 50% 100%; }
+  .try { padding-bottom: 40px; }
+}
+@media (max-width: 380px) { .levels { columns: 1; } }
