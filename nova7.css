@@ -9,7 +9,7 @@ body.nova { background: #0b0726; color: #fff; --b: #35dcf5; --bt: #0d0730; --bs:
 .watcher { justify-self: center; width: min(46vw, 74svh); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; filter: drop-shadow(0 0 90px rgba(150, 90, 255, .45)); -webkit-tap-highlight-color: transparent; }
 .watcher span { position: relative; display: block; } .watcher img { width: 100%; } .watcher b { position: absolute; inset: 13%; border-radius: 50%; overflow: hidden; }
 .watcher u { position: absolute; z-index: 2; left: -10%; width: 120%; height: 112%; top: -114%; background: linear-gradient(#453a52, #85748f 88%, #2a2036 94%); border-radius: 0 0 50% 50% / 0 0 24% 24%; } .watcher u + u { z-index: 1; top: auto; bottom: -62%; height: 60%; background: linear-gradient(#2a2036 6%, #85748f 14%, #453a52); border-radius: 50% 50% 0 0 / 40% 40% 0 0; }
-.watcher i { position: absolute; left: 16%; top: 16%; width: 68%; height: 68%; background: url(img/nova/pupils.webp) 62.5% 0 / 900% 100%; }
+.watcher i { position: absolute; left: 16%; top: 16%; width: 68%; height: 68%; background: url(img/nova/iris.webp) 0 0 / 100%; }
 
 /* ---------- a sector: the place, the giant in front of it, the small creatures below */
 .sector { --c: #2c1d14; --n: #541c08; position: relative; padding: clamp(50px, 8svh, 90px) 0 clamp(80px, 12svh, 130px); background: linear-gradient(var(--c) 55%, var(--n)); background: linear-gradient(color-mix(in srgb, var(--c) 86%, transparent) 55%, color-mix(in srgb, var(--n) 86%, transparent)); }
