@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="nojs">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kumo Dash: an offline 3D ninja runner for Android | MG Game Atelier</title>
+  <link rel="canonical" href="https://mggameatelier.github.io/kumo-dash/">
+  <meta name="description" content="Someone stole the Moon Lantern. Run after the thief through eight chapters and face giant yokai. Free on Google Play, and it plays offline.">
+  <meta name="theme-color" content="#0b0a22">
+  <meta property="og:title" content="Kumo Dash: bring back the light"><meta property="og:description" content="A thief stole the light of this page. Scroll to chase him.">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="MG Game Atelier"><meta property="og:url" content="https://mggameatelier.github.io/kumo-dash/">
+  <meta property="og:image" content="https://mggameatelier.github.io/img/kumo/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Kumo the ninja chasing the lantern thief at night">
+  <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../img/mark.png">
+  <link rel="preload" href="../fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../home.css"><link rel="stylesheet" href="../game.css"><link rel="stylesheet" href="../kumo-street.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["VideoGame", "MobileApplication"], "name": "Kumo Dash: Ninja Runner 3D", "url": "https://mggameatelier.github.io/kumo-dash/", "image": "https://mggameatelier.github.io/img/kumo/share.jpg", "description": "A 3D ninja runner with eight chapters, giant boss battles and an endless mode. Swipe to change lanes, jump and slide. Plays offline.", "genre": ["Action", "Endless runner"], "operatingSystem": "Android", "applicationCategory": "GameApplication", "installUrl": "https://play.google.com/store/apps/details?id=com.mggameatelier.kumodash", "publisher": {"@type": "Organization", "name": "MG Game Atelier", "url": "https://mggameatelier.github.io/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MG Game Atelier", "item": "https://mggameatelier.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Kumo Dash", "item": "https://mggameatelier.github.io/kumo-dash/"}]}]}</script>
+</head>
+<body class="light">
+  <a class="skip" href="#real">Skip the chase</a>
+  <header class="top"><a class="brand" href="../"><img src="../img/mark.png" alt="" width="44" height="44">MG Game Atelier</a></header>
+  <main>
+    <div id="run"><div id="stage">
+      <canvas id="world3" aria-hidden="true"></canvas>
+      <div id="lead"><h1><img src="../img/logo_kumodash.webp" alt="Kumo Dash: Ninja Runner 3D" width="640" height="280"></h1>
+        <p id="say3" aria-live="polite" data-b="Hey! That was our light." data-c="The light is back. Your turn to run.">It is festival night, and the Moon Lantern is glowing.</p>
+        <a class="get" href="https://play.google.com/store/apps/details?id=com.mggameatelier.kumodash">Get it on Google Play</a><p class="hint"><span>Scroll to chase the thief.</span></p></div>
+      <button id="boss" type="button" hidden><span id="bossn"></span><i><b id="bossh"></b></i><small>Throw a shuriken</small></button>
+      <p id="help"><span class="m">Move the mouse to change lanes.</span><span class="t">Swipe sideways to change lanes.</span></p>
+      <ul id="signs"><li data-at="20" data-big="Stone Street" data-little="Chapter 1">Stone Street. Chapter 1</li><li data-at="48" data-big="He took the light." data-little="">He took the light.</li><li data-at="80" data-big="Barrels roll. You swerve." data-little="">Barrels roll. You swerve.</li><li data-at="108" data-big="Jump what is low." data-little="">Jump what is low.</li><li data-at="130" data-big="Slide under what hangs." data-little="">Slide under what hangs.</li><li data-at="149" data-big="Market" data-little="Chapter 2">Market. Chapter 2</li><li data-at="184" data-big="Smells like dinner. Keep running." data-little="">Smells like dinner. Keep running.</li><li data-at="221" data-big="Rooftops" data-little="Chapter 3">Rooftops. Chapter 3</li><li data-at="256" data-big="He knows every roof in town." data-little="">He knows every roof in town.</li><li data-at="293" data-big="Bamboo Forest" data-little="Chapter 4">Bamboo Forest. Chapter 4</li><li data-at="328" data-big="Almost close enough to kick." data-little="">Almost close enough to kick.</li><li data-at="365" data-big="Snowy Pass" data-little="Chapter 5">Snowy Pass. Chapter 5</li><li data-at="379" data-big="Something is awake." data-little="">Something is awake.</li><li data-at="437" data-big="Lantern River" data-little="Chapter 6">Lantern River. Chapter 6</li><li data-at="451" data-big="Some lanterns look back." data-little="">Some lanterns look back.</li><li data-at="509" data-big="Rice Fields" data-little="Chapter 7">Rice Fields. Chapter 7</li><li data-at="523" data-big="That was not thunder." data-little="">That was not thunder.</li><li data-at="581" data-big="Cloud Temple" data-little="Chapter 8">Cloud Temple. Chapter 8</li></ul>
+    </div></div>
+    <section class="real" id="real"><h2>That was the page. This is the game.</h2><div class="trio">
+      <article><div class="play"><video muted loop playsinline preload="none" poster="../video/kumo_chase.webp" width="600" height="800" src="../video/kumo_chase.mp4" aria-label="Running over the rooftops after the thief"></video><button class="pp" type="button" aria-label="Play or pause the Chase video"></button></div><h3>Chase</h3><p>Three lanes. Swipe to dodge, jump and slide.</p></article>
+      <article><div class="play"><video muted loop playsinline preload="none" poster="../video/kumo_ice.webp" width="600" height="800" src="../video/kumo_ice.mp4" aria-label="Fighting the Ice Giant in the snow"></video><button class="pp" type="button" aria-label="Play or pause the Fight video"></button></div><h3>Fight</h3><p>Giant yokai stand in your way. Throw your shuriken.</p></article>
+      <article><div class="play"><video muted loop playsinline preload="none" poster="../video/kumo_crow.webp" width="600" height="800" src="../video/kumo_crow.mp4" aria-label="The Paper Dragon and the Giant Crow above the clouds"></video><button class="pp" type="button" aria-label="Play or pause the Finish video"></button></div><h3>Finish</h3><p>Eight chapters, then endless mode.</p></article>
+    </div><p class="fine">Free, with ads. Plays offline.</p><a class="get" href="https://play.google.com/store/apps/details?id=com.mggameatelier.kumodash">Get it on Google Play</a></section>
+  </main>
+  <footer>
+    <p class="by">Four more games where this came from.</p>
+    <p><a href="../retro-ball/">Retro Ball</a><a href="../nova-7/">Nova-7</a><a href="../driftset/">Driftset</a><a href="../dockflip/">Dockflip</a></p>
+    <p><a href="mailto:mggameatelier@gmail.com">mggameatelier@gmail.com</a><a href="../privacy.html">Privacy Policy / <span lang="tr">Gizlilik Politikası</span></a></p>
+  </footer>
+  <div id="hud"><p><img src="../img/kumo/onigiri.webp" alt="" width="30" height="28"><b id="rice">0</b><span>rice balls</span></p><button id="still" type="button" hidden>Pause motion</button></div>
+  <script src="../js/game.js" defer></script><script src="../js/kumo-street.js" defer></script>
+</body>
+</html>

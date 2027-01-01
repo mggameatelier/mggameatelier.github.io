@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="nojs">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dockflip: an offline cargo sort puzzle for Android | MG Game Atelier</title>
+  <link rel="canonical" href="https://mggameatelier.github.io/dockflip/">
+  <meta name="description" content="Flip the switches and send every crate to the right truck, train, ship or plane. 60 levels in four worlds. Free on Google Play, and it plays offline.">
+  <meta name="theme-color" content="#3aa4f2">
+  <meta property="og:title" content="Dockflip: Cargo Sort Puzzle"><meta property="og:description" content="This page is a working dock. Tap a switch and you are in charge.">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="MG Game Atelier"><meta property="og:url" content="https://mggameatelier.github.io/dockflip/">
+  <meta property="og:image" content="https://mggameatelier.github.io/img/dock/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Crates on a belt between a switch and waiting trucks">
+  <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="../img/mark.png">
+  <link rel="preload" href="../fonts/lato-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../home.css"><link rel="stylesheet" href="../game.css"><link rel="stylesheet" href="../dock.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["VideoGame", "MobileApplication"], "name": "Dockflip: Cargo Sort Puzzle", "url": "https://mggameatelier.github.io/dockflip/", "image": "https://mggameatelier.github.io/img/dock/share.jpg", "description": "A relaxing cargo routing puzzle. Flip the switches and send every crate to the right truck, train, ship or plane. 60 levels in four worlds. Plays offline.", "genre": ["Puzzle"], "operatingSystem": "Android", "applicationCategory": "GameApplication", "installUrl": "https://play.google.com/store/apps/details?id=com.mggameatelier.dockflip", "publisher": {"@type": "Organization", "name": "MG Game Atelier", "url": "https://mggameatelier.github.io/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "MG Game Atelier", "item": "https://mggameatelier.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Dockflip", "item": "https://mggameatelier.github.io/dockflip/"}]}]}</script>
+</head>
+<body class="docky">
+  <a class="skip" href="#real">Skip the dock</a>
+  <header class="top"><a class="brand" href="../"><img src="../img/mark.png" alt="" width="44" height="44">MG Game Atelier</a></header>
+  <main>
+    <div id="docks">
+      <div id="view"><canvas id="dock" aria-hidden="true"></canvas><div id="switches"></div></div>
+      <section data-dock class="first" style="--still:url(../img/dock/depot.webp)"><div class="note"><h1><img src="../img/logo_dockflip.webp" alt="Dockflip: Cargo Sort Puzzle" width="640" height="135"></h1>
+        <p>Every crate has a truck. You have the switches.</p><a class="get" href="https://play.google.com/store/apps/details?id=com.mggameatelier.dockflip">Get it on Google Play</a>
+        <p id="saydock" aria-live="polite">It runs itself. Tap a switch to take over.</p></div></section>
+      <section data-dock style="--still:url(../img/dock/rail.webp)"><div class="note"><h2>Trains load in order.</h2><p>The first wagon goes first. Send the right crate at the wrong time and it bounces straight off.</p></div></section>
+      <section data-dock style="--still:url(../img/dock/harbor.webp)"><div class="note"><h2>Ships take a mix.</h2><p>One ship, several colors. The paint arch turns any crate yellow, no questions asked.</p></div></section>
+      <section data-dock style="--still:url(../img/dock/airport.webp)"><div class="note"><h2>Planes leave on a timer.</h2><p>In the game they really do. Here they are patient, because you are new.</p></div></section>
+      <section data-dock class="lastone" style="--still:url(../img/dock/last.webp)"><div class="note"><h2>One last crate. Now or later?</h2><p id="lastsay" aria-live="polite">The switch is yours.</p><a class="get" id="lastget" href="https://play.google.com/store/apps/details?id=com.mggameatelier.dockflip">Get it on Google Play</a></div></section>
+    </div>
+    <section class="real" id="real"><h2>60 levels in four worlds.</h2><div class="four">
+      <article><div class="play"><video muted loop playsinline preload="none" poster="../video/dock_depot.webp" width="600" height="800" src="../video/dock_depot.mp4" aria-label="A Dockflip level in the Depot"></video><button class="pp" type="button" aria-label="Play or pause the Depot video"></button></div><h3>Depot</h3></article><article><div class="play"><video muted loop playsinline preload="none" poster="../video/dock_rail.webp" width="600" height="800" src="../video/dock_rail.mp4" aria-label="A Dockflip level in the Rail Yard"></video><button class="pp" type="button" aria-label="Play or pause the Rail Yard video"></button></div><h3>Rail Yard</h3></article><article><div class="play"><video muted loop playsinline preload="none" poster="../video/dock_harbor.webp" width="600" height="800" src="../video/dock_harbor.mp4" aria-label="A Dockflip level in the Harbor"></video><button class="pp" type="button" aria-label="Play or pause the Harbor video"></button></div><h3>Harbor</h3></article><article><div class="play"><video muted loop playsinline preload="none" poster="../video/dock_airport.webp" width="600" height="800" src="../video/dock_airport.mp4" aria-label="A Dockflip level at the Airport"></video><button class="pp" type="button" aria-label="Play or pause the Airport video"></button></div><h3>Airport</h3></article>
+    </div><p class="fine">Free, with ads. Plays offline.</p><a class="get" href="https://play.google.com/store/apps/details?id=com.mggameatelier.dockflip">Get it on Google Play</a></section>
+  </main>
+  <footer>
+    <p class="by">Four more games where this came from.</p>
+    <p><a href="../retro-ball/">Retro Ball</a><a href="../nova-7/">Nova-7</a><a href="../driftset/">Driftset</a><a href="../kumo-dash/">Kumo Dash</a></p>
+    <p><a href="mailto:mggameatelier@gmail.com">mggameatelier@gmail.com</a><a href="../privacy.html">Privacy Policy / <span lang="tr">Gizlilik Politikası</span></a></p>
+  </footer>
+  <div id="hud"><p><b id="count">0</b><span>delivered</span></p><button id="still" type="button" hidden>Pause motion</button></div>
+  <script src="../js/game.js" defer></script><script src="../js/dock.js" defer></script>
+</body>
+</html>
