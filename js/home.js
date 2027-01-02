@@ -2,7 +2,7 @@
 (() => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), stage = document.getElementById("stage"), ball = document.getElementById("ball"), note = document.getElementById("note");
   const who = [...stage.querySelectorAll(".who")], hit = new Set();
-  let W, H, floor, r, bodies = [], x, y, vx, vy, turn = 0, held = null, trail = [], on = true, last = 0, rest = 0, played = false, still = false; const quiet = () => still || calm.matches;      // nothing may move by itself
+  let W, H, floor, r, bodies = [], x, y, vx, vy, turn = 0, held = null, trail = [], on = true, last = 0, rest = 0, played = false, still = false, busy = false; const quiet = () => still || calm.matches;      // nothing may move by itself
   document.documentElement.classList.remove("nojs");
 
   function measure() {
@@ -40,11 +40,12 @@
   }
   function frame(now) {
     if (!on) return; let dt = Math.min(.04, (now - last) / 1000 || 0); last = now;
+    if (busy) { requestAnimationFrame(frame); return; }
     if (!held) { for (; dt > 0; dt -= 1 / 240) step(Math.min(dt, 1 / 240), now); if (y > floor - r - 2 && Math.abs(vx) < 25 && !vy) { rest += 1; if (rest > 420 && !quiet()) { rest = 0; vy = -900; vx = (x < W / 2 ? 1 : -1) * 260; } } else rest = 0; }
     draw(); requestAnimationFrame(frame);
   }
   const at = e => { const s = stage.getBoundingClientRect(); return [e.clientX - s.left, e.clientY - s.top]; };
-  ball.addEventListener("pointerdown", e => { held = e.pointerId; played = true; try { ball.setPointerCapture(held); } catch {} trail = [[...at(e), e.timeStamp]]; e.preventDefault(); });
+  ball.addEventListener("pointerdown", e => { if (busy) return; held = e.pointerId; played = true; try { ball.setPointerCapture(held); } catch {} trail = [[...at(e), e.timeStamp]]; e.preventDefault(); });
   ball.addEventListener("pointermove", e => { if (held !== e.pointerId) return; const [px, py] = at(e); x = Math.max(r, Math.min(W - r, px)); y = Math.max(r, Math.min(floor - r, py)); trail.push([px, py, e.timeStamp]); while (trail.length > 2 && e.timeStamp - trail[0][2] > 90) trail.shift(); });
   const drop = e => {
     if (held !== e.pointerId) return; held = null; const [px, py, pt] = trail[0], [qx, qy, qt] = trail[trail.length - 1], dt = Math.max(.016, (qt - pt) / 1000), cap = v => Math.max(-2600, Math.min(2600, v));
@@ -52,8 +53,10 @@
   };
   ball.addEventListener("pointerup", drop); ball.addEventListener("pointercancel", drop);
   const kick = () => { vx = (Math.random() < .5 ? -1 : 1) * (500 + Math.random() * 700); vy = -1100 - Math.random() * 400; };
-  ball.addEventListener("click", e => { if (e.detail === 0) { played = true; kick(); } });      // keyboard
+  ball.addEventListener("click", e => { if (e.detail === 0 && !busy) { played = true; kick(); } });      // keyboard
 
+  // js/break.js borrows the ball and the cast for its game
+  window.loose = { quiet, jump, take() { busy = true; held = null; return { x, y, r }; }, give(px, py) { busy = false; measure(); x = px; y = py; vx = 260; vy = -500; draw(); } };
   addEventListener("resize", measure); measure(); x = W * .14; y = calm.matches ? floor - r : -r; vx = calm.matches ? 0 : 430; vy = 0; draw(); requestAnimationFrame(frame);
   new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) { last = 0; requestAnimationFrame(frame); } }).observe(stage);
 
